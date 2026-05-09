@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Namma Visharam Services</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #0f172a;
+      color: white;
+      text-align: center;
+    }
+    button {
+      padding: 10px 20px;
+      background: #22c55e;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .card {
+      background: #1e293b;
+      margin: 10px;
+      padding: 15px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>Namma Visharam Services</h1>
+<p>Find services near you</p>
+
+<button onclick="getLocation()">📍 Use My Location</button>
+
+<div id="services"></div>
+
+<script src="services.js"></script>
+<script>
+function getLocation() {
+  navigator.geolocation.getCurrentPosition(showServices);
+}
+
+function showServices(position) {
+  const userLat = position.coords.latitude;
+  const userLng = position.coords.longitude;
+
+  const container = document.getElementById("services");
+  container.innerHTML = "";
+
+  services.forEach(service => {
+    const distance = Math.sqrt(
+      Math.pow(userLat - service.lat, 2) +
+      Math.pow(userLng - service.lng, 2)
+    );
+
+    const card = `
+      <div class="card">
+        <h3>${service.name}</h3>
+        <p>${service.type}</p>
+        <p>${service.address}</p>
+        <p>📞 ${service.phone}</p>
+        <p>Distance: ${distance.toFixed(4)}</p>
+      </div>
+    `;
+    container.innerHTML += card;
+  });
+}
+</script>
+
+</body>
+</html>
