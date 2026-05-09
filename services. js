@@ -1,0 +1,18 @@
+const services = [
+  {
+    name: "Raj Electricals",
+    type: "Electrician",
+    address: "Chennai",
+    phone: "9876543210",
+    lat: 13.0827,
+    lng: 80.2707
+  },
+  {
+    name: "Kumar Plumbing",
+    type: "Plumber",
+    address: "Chennai",
+    phone: "9123456780",
+    lat: 13.0674,
+    lng: 80.2376
+  }
+];
